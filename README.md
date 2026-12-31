@@ -3,7 +3,8 @@
 Android Custom Keyboard (`InputMethodService`) built in Kotlin — Futuristic Dark Green theme (`RS-MASTER-301226-001`).
 
 ## Download APK
-Open the **Releases** section (`v1.0.0`) and tap **`RanbirStudioKeyboard-debug.apk`** to download it directly to your phone's `Downloads` folder, then tap the APK to install.
+- **[Download RanbirStudioKeyboard-debug.apk (1.5 MB)](https://github.com/ranabirsciencediyprojects-cloud/RanbirStudioKeyboard/raw/main/releases/RanbirStudioKeyboard-debug.apk)** — Tap to download directly to your phone's `Downloads` folder (`Files by Google`), then tap to install.
+- **[Download Source Code ZIP (651 KB)](https://github.com/ranabirsciencediyprojects-cloud/RanbirStudioKeyboard/raw/main/releases/RanbirStudioKeyboard-source.zip)** — Full Kotlin Android Studio project backup.
 
 ## Specs
 - **Package Name:** `com.ranbirstudio.keyboard`
