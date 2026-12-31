@@ -279,6 +279,15 @@
         android:layout_marginTop="2.5dp"
         android:layout_marginBottom="3dp" />
 
+    <!-- Offline predictive word suggestions -->
+    <LinearLayout android:id="@+id/suggestion_bar" android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center" android:visibility="gone" android:background="#0C1711" android:layout_marginBottom="2dp">
+        <TextView android:id="@+id/suggestion_one" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textColor="#FFFFFF" android:textSize="12sp" android:maxLines="1" />
+        <View android:layout_width="1dp" android:layout_height="18dp" android:background="#1FBF7A" />
+        <TextView android:id="@+id/suggestion_two" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textColor="#FFFFFF" android:textSize="12sp" android:maxLines="1" />
+        <View android:layout_width="1dp" android:layout_height="18dp" android:background="#1FBF7A" />
+        <TextView android:id="@+id/suggestion_three" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textColor="#FFFFFF" android:textSize="12sp" android:maxLines="1" />
+    </LinearLayout>
+
     <!-- ========================================================== -->
     <!-- INLINE OFFLINE PANEL (Emoji Grid / Clipboard History)      -->
     <!-- ========================================================== -->
