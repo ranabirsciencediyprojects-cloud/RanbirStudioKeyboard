@@ -8,7 +8,7 @@
     android:paddingStart="3dp"
     android:paddingEnd="3dp"
     android:paddingTop="3dp"
-    android:paddingBottom="4dp">
+    android:paddingBottom="12dp">
 
     <!-- Top glowing emerald accent line -->
     <View
@@ -48,21 +48,21 @@
 
             <!-- 2. Upone DIY Projects Logo -->
             <LinearLayout android:id="@+id/btn_logo_upone" style="@style/TopBarItem" android:layout_width="52dp">
-                <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                <ImageView android:layout_width="46dp" android:layout_height="50dp"
                     android:src="@drawable/logo_upone_diy" android:scaleType="fitCenter"
                     android:contentDescription="Upone DIY Projects" />
             </LinearLayout>
 
             <!-- 3. Anime Movie Realistic Logo 1 (YouTube) -->
             <LinearLayout android:id="@+id/btn_logo_amr_yt" style="@style/TopBarItem" android:layout_width="52dp">
-                <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                <ImageView android:layout_width="46dp" android:layout_height="50dp"
                     android:src="@drawable/logo_amr_youtube" android:scaleType="fitCenter"
                     android:contentDescription="Anime Movie Realistic YouTube" />
             </LinearLayout>
 
             <!-- 4. Anime Movie Realistic Logo 2 (Facebook 'f' badge) -->
             <LinearLayout android:id="@+id/btn_logo_amr_fb" style="@style/TopBarItem" android:layout_width="52dp">
-                <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                <ImageView android:layout_width="46dp" android:layout_height="50dp"
                     android:src="@drawable/logo_amr_facebook" android:scaleType="fitCenter"
                     android:contentDescription="Anime Movie Realistic Facebook" />
             </LinearLayout>
@@ -363,7 +363,7 @@
         <LinearLayout
             android:id="@+id/row_1"
             android:layout_width="match_parent"
-            android:layout_height="46dp"
+            android:layout_height="50dp"
             android:orientation="horizontal"
             android:layout_marginBottom="4dp"
             android:weightSum="11.3">
@@ -397,7 +397,7 @@
         <LinearLayout
             android:id="@+id/row_2"
             android:layout_width="match_parent"
-            android:layout_height="46dp"
+            android:layout_height="50dp"
             android:orientation="horizontal"
             android:layout_marginBottom="4dp"
             android:paddingStart="6dp"
@@ -431,7 +431,7 @@
         <LinearLayout
             android:id="@+id/row_3"
             android:layout_width="match_parent"
-            android:layout_height="46dp"
+            android:layout_height="50dp"
             android:orientation="horizontal"
             android:layout_marginBottom="4dp"
             android:weightSum="12.2">
@@ -473,7 +473,7 @@
         <LinearLayout
             android:id="@+id/row_4"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="52dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:weightSum="11.2">
@@ -543,7 +543,7 @@
                 <ImageButton
                     android:id="@+id/key_mic"
                     android:layout_width="46dp"
-                    android:layout_height="46dp"
+                    android:layout_height="50dp"
                     android:layout_gravity="center"
                     android:background="@drawable/bg_mic_ring"
                     android:src="@drawable/ic_ctrl_mic"
