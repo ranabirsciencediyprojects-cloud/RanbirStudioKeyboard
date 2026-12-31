@@ -246,6 +246,7 @@ class RanbirKeyboardService : InputMethodService() {
                 val out = tv.text.toString()
                 if (out.isNotEmpty()) {
                     currentInputConnection?.commitText(out, 1)
+                    updateSuggestions()
                     if (keyMode == KeyMode.ALPHA && shiftState == ShiftState.SHIFTED) {
                         shiftState = ShiftState.OFF
                         applyKeyLabels()
@@ -350,6 +351,7 @@ class RanbirKeyboardService : InputMethodService() {
         v.findViewById<TextView>(R.id.key_space).setOnClickListener {
             tapFeedback(it)
             currentInputConnection?.commitText(" ", 1)
+            updateSuggestions()
         }
         v.findViewById<ImageButton>(R.id.key_mic).setOnClickListener {
             tapFeedback(it)
@@ -399,6 +401,37 @@ class RanbirKeyboardService : InputMethodService() {
         }
         v.findViewById<TextView>(R.id.key_123).text = if (keyMode == KeyMode.NUMBERS) "ABC" else "123"
         v.findViewById<TextView>(R.id.key_sym).text = if (keyMode == KeyMode.SYMBOLS) "ABC" else "#!?"
+    }
+
+    private fun updateSuggestions() {
+        val v = rootView ?: return
+        val bar = v.findViewById<View>(R.id.suggestion_bar) ?: return
+        val before = currentInputConnection?.getTextBeforeCursor(48, 0)?.toString().orEmpty()
+        val prefix = before.takeLastWhile { it.isLetter() }
+        val ids = listOf(R.id.suggestion_one, R.id.suggestion_two, R.id.suggestion_three)
+        if (prefix.length < 2) {
+            bar.visibility = View.GONE
+            return
+        }
+        val words = listOf("the", "this", "that", "there", "then", "thanks", "think", "typing", "today", "tomorrow", "please", "project", "keyboard", "phone", "application", "Android", "Google", "GitHub", "voice", "है", "हैं", "हूँ", "हो", "कर", "करना", "मुझे", "आप", "और", "लेकिन", "कैसे", "काम", "अभी", "मेरा", "मेरे", "कीबोर्ड", "टेक्स्ट", "लिंक", "इमेज")
+        val matches = words.filter { it.startsWith(prefix, ignoreCase = true) && !it.equals(prefix, true) }.take(3)
+        if (matches.isEmpty()) {
+            bar.visibility = View.GONE
+            return
+        }
+        bar.visibility = View.VISIBLE
+        ids.forEachIndexed { index, id ->
+            val button = v.findViewById<TextView>(id)
+            val word = matches.getOrNull(index)
+            button.text = word ?: ""
+            button.visibility = if (word == null) View.INVISIBLE else View.VISIBLE
+            button.setOnClickListener {
+                val ic = currentInputConnection ?: return@setOnClickListener
+                ic.deleteSurroundingText(prefix.length, 0)
+                ic.commitText("$word ", 1)
+                bar.visibility = View.GONE
+            }
+        }
     }
 
     private fun updateShiftVisual() {
@@ -632,6 +665,7 @@ class RanbirKeyboardService : InputMethodService() {
                             val best = matches?.firstOrNull()
                             if (!best.isNullOrBlank()) {
                                 currentInputConnection?.commitText("$best ", 1)
+                                updateSuggestions()
                                 showStatus(if (continuousVoiceMode) "लिखा गया — बोलते रहें" else "लिखा गया: $best", if (continuousVoiceMode) 0 else 2000)
                             } else if (!continuousVoiceMode) {
                                 showStatus("आवाज़ समझ नहीं आई", 2000)
