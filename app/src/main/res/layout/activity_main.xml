@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/kb_bg_deep"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Brand Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_control_key"
+            android:padding="14dp"
+            android:layout_marginBottom="16dp">
+
+            <ImageView
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/logo_ranbir_studio"
+                android:contentDescription="Ranbir Studio" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="RANBIR STUDIO KEYBOARD"
+                    android:textColor="#4DFF9B"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Futuristic Dark Green • v1.0.0"
+                    android:textColor="@color/kb_text_muted"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Status Card -->
+        <TextView
+            android:id="@+id/tv_ime_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_topbar_slot"
+            android:padding="12dp"
+            android:text="Status: Checking..."
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="14dp" />
+
+        <!-- Step 1: Enable Keyboard -->
+        <Button
+            android:id="@+id/btn_enable_kb"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="1. कीबोर्ड चालू करें (Enable IME)"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:background="@drawable/bg_key_bright_green"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Step 2: Select Keyboard -->
+        <Button
+            android:id="@+id/btn_select_kb"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="2. कीबोर्ड चुनें (Select Input Method)"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:background="@drawable/bg_key_normal"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Step 3: Voice Permission -->
+        <Button
+            android:id="@+id/btn_mic_perm"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="3. Voice Typing Permission दें (Mic)"
+            android:textColor="#6AFFA2"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:background="@drawable/bg_control_key"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Test Typing Field -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="यहाँ टाइप करके टेस्ट करें (Test Area):"
+            android:textColor="#4DFF9B"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <EditText
+            android:id="@+id/et_test_input"
+            android:layout_width="match_parent"
+            android:layout_height="76dp"
+            android:background="@drawable/bg_key_normal"
+            android:hint="यहाँ क्लिक करके अपना नया कीबोर्ड खोलें..."
+            android:textColorHint="#7EA693"
+            android:textColor="#FFFFFF"
+            android:gravity="top|start"
+            android:padding="12dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="18dp" />
+
+        <!-- Quick Tools Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <Button
+                android:id="@+id/btn_open_vault"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="Numbers Vault"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="@drawable/bg_control_key" />
+
+            <Button
+                android:id="@+id/btn_open_settings"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:text="Settings"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="@drawable/bg_control_key" />
+        </LinearLayout>
+
+        <!-- Original 4 Logos Strip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:padding="10dp"
+            android:background="@drawable/bg_topbar_slot">
+
+            <ImageView android:layout_width="44dp" android:layout_height="44dp" android:layout_margin="6dp"
+                android:src="@drawable/logo_ranbir_studio" android:contentDescription="Ranbir Studio" />
+            <ImageView android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp"
+                android:src="@drawable/logo_upone_diy" android:contentDescription="Upone DIY" />
+            <ImageView android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp"
+                android:src="@drawable/logo_amr_youtube" android:contentDescription="AMR YouTube" />
+            <ImageView android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp"
+                android:src="@drawable/logo_amr_facebook" android:contentDescription="AMR Facebook" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

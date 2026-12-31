@@ -1,0 +1,578 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/keyboard_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/kb_bg_deep"
+    android:paddingStart="3dp"
+    android:paddingEnd="3dp"
+    android:paddingTop="3dp"
+    android:paddingBottom="4dp">
+
+    <!-- Top glowing emerald accent line -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1.5dp"
+        android:background="#1FBF7A"
+        android:layout_marginBottom="2dp" />
+
+    <!-- ========================================================== -->
+    <!-- ZONE 1: TOP BAR (4 Original Logos + 8 App Shortcuts)       -->
+    <!-- ========================================================== -->
+    <HorizontalScrollView
+        android:id="@+id/scroll_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/zone_top_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="1dp"
+            android:paddingEnd="1dp">
+
+            <!-- 1. Ranbir Studio Logo -->
+            <LinearLayout android:id="@+id/btn_logo_ranbir" style="@style/TopBarItem" android:layout_width="50dp">
+                <ImageView android:layout_width="32dp" android:layout_height="32dp"
+                    android:src="@drawable/logo_ranbir_studio" android:scaleType="fitCenter"
+                    android:contentDescription="Ranbir Studio" />
+                <TextView style="@style/TopBarLabel" android:text="@string/lbl_ranbir_studio"
+                    android:textColor="@color/kb_yellow_brand" android:textSize="6.5sp" />
+            </LinearLayout>
+
+            <!-- 2. Upone DIY Projects Logo -->
+            <LinearLayout android:id="@+id/btn_logo_upone" style="@style/TopBarItem" android:layout_width="52dp">
+                <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                    android:src="@drawable/logo_upone_diy" android:scaleType="fitCenter"
+                    android:contentDescription="Upone DIY Projects" />
+            </LinearLayout>
+
+            <!-- 3. Anime Movie Realistic Logo 1 (YouTube) -->
+            <LinearLayout android:id="@+id/btn_logo_amr_yt" style="@style/TopBarItem" android:layout_width="52dp">
+                <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                    android:src="@drawable/logo_amr_youtube" android:scaleType="fitCenter"
+                    android:contentDescription="Anime Movie Realistic YouTube" />
+            </LinearLayout>
+
+            <!-- 4. Anime Movie Realistic Logo 2 (Facebook 'f' badge) -->
+            <LinearLayout android:id="@+id/btn_logo_amr_fb" style="@style/TopBarItem" android:layout_width="52dp">
+                <ImageView android:layout_width="46dp" android:layout_height="46dp"
+                    android:src="@drawable/logo_amr_facebook" android:scaleType="fitCenter"
+                    android:contentDescription="Anime Movie Realistic Facebook" />
+            </LinearLayout>
+
+            <!-- 5. Telegram -->
+            <LinearLayout android:id="@+id/btn_app_telegram" style="@style/TopBarItem">
+                <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                    android:src="@drawable/ic_app_telegram" android:contentDescription="Telegram" />
+                <TextView style="@style/TopBarLabel" android:text="@string/lbl_telegram" />
+            </LinearLayout>
+
+            <!-- 6. WhatsApp Business (com.whatsapp.w4b) -->
+            <LinearLayout android:id="@+id/btn_app_whatsapp" style="@style/TopBarItem">
+                <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                    android:src="@drawable/ic_app_whatsapp_business" android:contentDescription="WhatsApp Business" />
+                <TextView style="@style/TopBarLabel" android:text="@string/lbl_wa_business" />
+            </LinearLayout>
+
+            <!-- 7. YT Studio -->
+            <LinearLayout android:id="@+id/btn_app_yt_studio" style="@style/TopBarItem">
+                <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                    android:src="@drawable/ic_app_yt_studio" android:contentDescription="YT Studio" />
+                <TextView style="@style/TopBarLabel" android:text="@string/lbl_yt_studio" />
+            </LinearLayout>
+
+            <!-- 8. Gemini -->
+            <LinearLayout android:id="@+id/btn_app_gemini" style="@style/TopBarItem">
+                <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                    android:src="@drawable/ic_app_gemini" android:contentDescription="Gemini" />
+                <TextView style="@style/TopBarLabel" android:text="@string/lbl_gemini" />
+            </LinearLayout>
+
+            <!-- 9. ChatGPT -->
+            <LinearLayout android:id="@+id/btn_app_chatgpt" style="@style/TopBarItem">
+                <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                    android:src="@drawable/ic_app_chatgpt" android:contentDescription="ChatGPT" />
+                <TextView style="@style/TopBarLabel" android:text="@string/lbl_chatgpt" />
+            </LinearLayout>
+
+            <!-- 10. Call (Dialer) -->
+            <LinearLayout android:id="@+id/btn_app_call" style="@style/TopBarItem">
+                <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                    android:src="@drawable/ic_app_call" android:contentDescription="Call" />
+                <TextView style="@style/TopBarLabel" android:text="@string/lbl_call" />
+            </LinearLayout>
+
+            <!-- 11. Numbers Vault (Local SQLite Activity) -->
+            <LinearLayout android:id="@+id/btn_app_vault" style="@style/TopBarItem">
+                <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                    android:src="@drawable/ic_app_vault" android:contentDescription="Numbers Vault" />
+                <TextView style="@style/TopBarLabel" android:text="@string/lbl_numbers_vault" />
+            </LinearLayout>
+
+            <!-- 12. Settings -->
+            <LinearLayout android:id="@+id/btn_app_settings" style="@style/TopBarItem" android:layout_marginEnd="0dp">
+                <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                    android:src="@drawable/ic_app_settings" android:contentDescription="Settings" />
+                <TextView style="@style/TopBarLabel" android:text="@string/lbl_settings" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Glowing separator between Zone 1 and Zone 2 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1.2dp"
+        android:background="#1FBF7A"
+        android:layout_marginTop="2.5dp"
+        android:layout_marginBottom="2.5dp" />
+
+    <!-- ========================================================== -->
+    <!-- ZONE 2: CONTROL BAR (10 Typing Tools + Update Badge '1')   -->
+    <!-- ========================================================== -->
+    <HorizontalScrollView
+        android:id="@+id/scroll_control_bar"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/zone_control_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout android:id="@+id/btn_ctrl_copy" style="@style/ControlBarItem">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_copy" android:contentDescription="Copy" />
+                <TextView style="@style/ControlBarLabel" android:text="@string/lbl_copy" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btn_ctrl_paste" style="@style/ControlBarItem">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_paste" android:contentDescription="Paste" />
+                <TextView style="@style/ControlBarLabel" android:text="@string/lbl_paste" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btn_ctrl_cut" style="@style/ControlBarItem">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_cut" android:contentDescription="Cut" />
+                <TextView style="@style/ControlBarLabel" android:text="@string/lbl_cut" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btn_ctrl_select_all" style="@style/ControlBarItem">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_select_all" android:contentDescription="Select All" />
+                <TextView style="@style/ControlBarLabel" android:text="@string/lbl_select_all" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btn_ctrl_undo" style="@style/ControlBarItem">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_undo" android:contentDescription="Undo" />
+                <TextView style="@style/ControlBarLabel" android:text="@string/lbl_undo" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btn_ctrl_redo" style="@style/ControlBarItem">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_redo" android:contentDescription="Redo" />
+                <TextView style="@style/ControlBarLabel" android:text="@string/lbl_redo" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btn_ctrl_clipboard" style="@style/ControlBarItem">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_clipboard" android:contentDescription="Clipboard" />
+                <TextView style="@style/ControlBarLabel" android:text="@string/lbl_clipboard" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btn_ctrl_emoji" style="@style/ControlBarItem">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_emoji" android:contentDescription="Emoji" />
+                <TextView style="@style/ControlBarLabel" android:text="@string/lbl_emoji" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btn_ctrl_mic" style="@style/ControlBarItem">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_mic" android:contentDescription="Mic" />
+                <TextView style="@style/ControlBarLabel" android:text="@string/lbl_mic" />
+            </LinearLayout>
+
+            <!-- Update button with Red Badge '1' -->
+            <FrameLayout
+                android:id="@+id/btn_ctrl_update"
+                android:layout_width="56dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_control_key"
+                android:clickable="true"
+                android:focusable="false">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_ctrl_update" android:contentDescription="Update" />
+                    <TextView style="@style/ControlBarLabel" android:text="@string/lbl_update" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/badge_update"
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/bg_red_badge"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+            </FrameLayout>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Voice / Status Strip (shown when mic listening or feedback toast) -->
+    <LinearLayout
+        android:id="@+id/status_strip"
+        android:layout_width="match_parent"
+        android:layout_height="26dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:layout_marginTop="2dp"
+        android:background="#0E2419"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tv_status_msg"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text=""
+            android:textColor="#6AFFA2"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/btn_status_close"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="4dp"
+            android:text="✕"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Glowing separator between Zone 2 and Zone 3 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1.2dp"
+        android:background="#1FBF7A"
+        android:layout_marginTop="2.5dp"
+        android:layout_marginBottom="3dp" />
+
+    <!-- ========================================================== -->
+    <!-- INLINE OFFLINE PANEL (Emoji Grid / Clipboard History)      -->
+    <!-- ========================================================== -->
+    <LinearLayout
+        android:id="@+id/panel_popup"
+        android:layout_width="match_parent"
+        android:layout_height="176dp"
+        android:orientation="vertical"
+        android:background="#08120D"
+        android:padding="4dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="6dp"
+            android:paddingEnd="4dp">
+
+            <TextView
+                android:id="@+id/tv_panel_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Emoji"
+                android:textColor="#4DFF9B"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_panel_clear"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="Clear"
+                android:textColor="#FF7A7A"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/btn_panel_close"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="8dp"
+                android:text="ABC"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_control_key" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="4dp">
+
+            <LinearLayout
+                android:id="@+id/panel_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- ========================================================== -->
+    <!-- ZONE 3: QWERTY KEYBOARD (4 Locked Rows)                    -->
+    <!-- ========================================================== -->
+    <LinearLayout
+        android:id="@+id/zone_qwerty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Row 1: Q W E R T Y U I O P [Backspace] -->
+        <LinearLayout
+            android:id="@+id/row_1"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp"
+            android:weightSum="11.3">
+
+            <TextView android:id="@+id/key_q" style="@style/QwertyKey" android:text="Q" android:tag="q" />
+            <TextView android:id="@+id/key_w" style="@style/QwertyKey" android:text="W" android:tag="w" />
+            <TextView android:id="@+id/key_e" style="@style/QwertyKey" android:text="E" android:tag="e" />
+            <TextView android:id="@+id/key_r" style="@style/QwertyKey" android:text="R" android:tag="r" />
+            <TextView android:id="@+id/key_t" style="@style/QwertyKey" android:text="T" android:tag="t" />
+            <TextView android:id="@+id/key_y" style="@style/QwertyKey" android:text="Y" android:tag="y" />
+            <TextView android:id="@+id/key_u" style="@style/QwertyKey" android:text="U" android:tag="u" />
+            <TextView android:id="@+id/key_i" style="@style/QwertyKey" android:text="I" android:tag="i" />
+            <TextView android:id="@+id/key_o" style="@style/QwertyKey" android:text="O" android:tag="o" />
+            <TextView android:id="@+id/key_p" style="@style/QwertyKey" android:text="P" android:tag="p" />
+
+            <ImageButton
+                android:id="@+id/key_backspace"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.3"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="@drawable/bg_key_normal"
+                android:src="@drawable/ic_key_backspace"
+                android:scaleType="centerInside"
+                android:padding="10dp"
+                android:contentDescription="Backspace" />
+        </LinearLayout>
+
+        <!-- Row 2: A S D F G H J K L [Enter - Bright Green, Wide] -->
+        <LinearLayout
+            android:id="@+id/row_2"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp"
+            android:paddingStart="6dp"
+            android:weightSum="10.9">
+
+            <TextView android:id="@+id/key_a" style="@style/QwertyKey" android:text="A" android:tag="a" />
+            <TextView android:id="@+id/key_s" style="@style/QwertyKey" android:text="S" android:tag="s" />
+            <TextView android:id="@+id/key_d" style="@style/QwertyKey" android:text="D" android:tag="d" />
+            <TextView android:id="@+id/key_f" style="@style/QwertyKey" android:text="F" android:tag="f" />
+            <TextView android:id="@+id/key_g" style="@style/QwertyKey" android:text="G" android:tag="g" />
+            <TextView android:id="@+id/key_h" style="@style/QwertyKey" android:text="H" android:tag="h" />
+            <TextView android:id="@+id/key_j" style="@style/QwertyKey" android:text="J" android:tag="j" />
+            <TextView android:id="@+id/key_k" style="@style/QwertyKey" android:text="K" android:tag="k" />
+            <TextView android:id="@+id/key_l" style="@style/QwertyKey" android:text="L" android:tag="l" />
+
+            <ImageButton
+                android:id="@+id/key_enter"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.9"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="@drawable/bg_key_bright_green"
+                android:src="@drawable/ic_key_enter"
+                android:scaleType="centerInside"
+                android:padding="9dp"
+                android:contentDescription="Enter" />
+        </LinearLayout>
+
+        <!-- Row 3: [123] Z X C V B N M , . ?! [Shift - Bright Green] -->
+        <LinearLayout
+            android:id="@+id/row_3"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp"
+            android:weightSum="12.2">
+
+            <TextView
+                android:id="@+id/key_123"
+                style="@style/QwertyKey"
+                android:layout_weight="1.35"
+                android:text="123"
+                android:textSize="13.5sp" />
+
+            <TextView android:id="@+id/key_z" style="@style/QwertyKey" android:text="Z" android:tag="z" />
+            <TextView android:id="@+id/key_x" style="@style/QwertyKey" android:text="X" android:tag="x" />
+            <TextView android:id="@+id/key_c" style="@style/QwertyKey" android:text="C" android:tag="c" />
+            <TextView android:id="@+id/key_v" style="@style/QwertyKey" android:text="V" android:tag="v" />
+            <TextView android:id="@+id/key_b" style="@style/QwertyKey" android:text="B" android:tag="b" />
+            <TextView android:id="@+id/key_n" style="@style/QwertyKey" android:text="N" android:tag="n" />
+            <TextView android:id="@+id/key_m" style="@style/QwertyKey" android:text="M" android:tag="m" />
+
+            <TextView android:id="@+id/key_comma" style="@style/QwertyKey" android:layout_weight="0.82" android:text="," android:textSize="18sp" />
+            <TextView android:id="@+id/key_period" style="@style/QwertyKey" android:layout_weight="0.82" android:text="." android:textSize="18sp" />
+            <TextView android:id="@+id/key_punct" style="@style/QwertyKey" android:layout_weight="0.96" android:text="\?!" android:textSize="13sp" />
+
+            <ImageButton
+                android:id="@+id/key_shift"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.25"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="@drawable/bg_key_bright_green"
+                android:src="@drawable/ic_key_shift"
+                android:scaleType="centerInside"
+                android:padding="10dp"
+                android:contentDescription="Shift" />
+        </LinearLayout>
+
+        <!-- Row 4: [#!?] [Emoji] [Globe] [ENGLISH Spacebar] [...] [Mic Ring] [Hide KB] -->
+        <LinearLayout
+            android:id="@+id/row_4"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:weightSum="11.2">
+
+            <TextView
+                android:id="@+id/key_sym"
+                style="@style/QwertyKey"
+                android:layout_weight="1.25"
+                android:text="#!\?"
+                android:textSize="13.5sp" />
+
+            <ImageButton
+                android:id="@+id/key_emoji"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.05"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="@drawable/bg_key_normal"
+                android:src="@drawable/ic_ctrl_emoji"
+                android:scaleType="centerInside"
+                android:padding="11dp"
+                android:contentDescription="Emoji" />
+
+            <ImageButton
+                android:id="@+id/key_globe"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.05"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="@drawable/bg_key_normal"
+                android:src="@drawable/ic_key_globe"
+                android:scaleType="centerInside"
+                android:padding="11dp"
+                android:contentDescription="Language" />
+
+            <TextView
+                android:id="@+id/key_space"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="4.35"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:gravity="center"
+                android:text="@string/space_label"
+                android:textColor="@color/kb_text_white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_spacebar"
+                android:clickable="true"
+                android:focusable="false" />
+
+            <TextView
+                android:id="@+id/key_ellipsis"
+                style="@style/QwertyKey"
+                android:layout_weight="1.05"
+                android:text="•••"
+                android:textSize="13sp" />
+
+            <!-- Prominent circular glowing green Mic ring button -->
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.3">
+
+                <ImageButton
+                    android:id="@+id/key_mic"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_mic_ring"
+                    android:src="@drawable/ic_ctrl_mic"
+                    android:scaleType="centerInside"
+                    android:padding="11dp"
+                    android:contentDescription="Voice Typing" />
+            </FrameLayout>
+
+            <ImageButton
+                android:id="@+id/key_hide"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.15"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="@drawable/bg_key_normal"
+                android:src="@drawable/ic_key_hide_kb"
+                android:scaleType="centerInside"
+                android:padding="10dp"
+                android:contentDescription="Hide Keyboard" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom glowing emerald accent line -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1.2dp"
+        android:background="#157A4F"
+        android:layout_marginTop="3dp" />
+
+</LinearLayout>

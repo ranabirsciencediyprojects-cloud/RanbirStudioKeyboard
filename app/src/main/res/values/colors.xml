@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Locked Design #1: Futuristic Dark Green -->
+    <color name="kb_bg_deep">#060A08</color>
+    <color name="kb_surface">#0C1410</color>
+    <color name="kb_key_top">#182B22</color>
+    <color name="kb_key_bottom">#0E1813</color>
+    <color name="kb_key_pressed">#1C4A33</color>
+    <color name="kb_border_emerald">#1FBF7A</color>
+    <color name="kb_border_dim">#147A4E</color>
+    <color name="kb_bright_green">#12B34A</color>
+    <color name="kb_bright_green_light">#2BE86B</color>
+    <color name="kb_bright_green_dark">#0A702E</color>
+    <color name="kb_text_white">#FFFFFF</color>
+    <color name="kb_text_muted">#B8D4C5</color>
+    <color name="kb_badge_red">#FF2D2D</color>
+    <color name="kb_yellow_brand">#FFE629</color>
+    <color name="kb_zone_divider">#1FBF7A</color>
+    <color name="kb_mic_active">#FF3B30</color>
+</resources>

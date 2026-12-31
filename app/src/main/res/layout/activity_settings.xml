@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/kb_bg_deep"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="KEYBOARD SETTINGS"
+            android:textColor="#4DFF9B"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Preferences -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_control_key"
+            android:padding="12dp"
+            android:layout_marginBottom="14dp">
+
+            <Switch
+                android:id="@+id/sw_haptic"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="वाइब्रेशन (Haptic Feedback)"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+
+            <Switch
+                android:id="@+id/sw_sound"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="की प्रेस साउंड (Key Click Sound)"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Custom Folder / Deep Link for ChatGPT & Gemini -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_control_key"
+            android:padding="12dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ChatGPT और Gemini फोल्डर/चैट लिंक (वैकल्पिक)"
+                android:textColor="#4DFF9B"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="खाली छोड़ेंगे तो ऐप सीधा वहीं से Resume होगा जहाँ आपने छोड़ा था। कोई खास प्रोजेक्ट/फोल्डर लिंक डालेंगे तो बटन दबाते ही सीधा वही खुलेगा।"
+                android:textColor="@color/kb_text_muted"
+                android:textSize="11.5sp"
+                android:layout_marginBottom="10dp" />
+
+            <EditText
+                android:id="@+id/et_chatgpt_link"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="Custom ChatGPT URL (खाली = Resume)"
+                android:textColorHint="#7EA693"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_topbar_slot"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/et_gemini_link"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="Custom Gemini URL (खाली = Resume)"
+                android:textColorHint="#7EA693"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_topbar_slot"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:layout_marginBottom="10dp" />
+
+            <Button
+                android:id="@+id/btn_save_links"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:text="सेटिंग्स सेव करें (Save)"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="@drawable/bg_key_bright_green" />
+        </LinearLayout>
+
+        <!-- Extra YouTube Shortcuts -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_control_key"
+            android:padding="12dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="YouTube Apps (क्विक लॉन्च)"
+                android:textColor="#4DFF9B"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btn_launch_yt_studio"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="Open YouTube Studio"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_topbar_slot"
+                android:layout_marginBottom="6dp" />
+
+            <Button
+                android:id="@+id/btn_launch_yt_create"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="Open YouTube Create (Editing)"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_topbar_slot"
+                android:layout_marginBottom="6dp" />
+
+            <Button
+                android:id="@+id/btn_launch_yt_normal"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="Open Normal YouTube"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_topbar_slot" />
+        </LinearLayout>
+
+        <!-- System Actions & Info -->
+        <Button
+            android:id="@+id/btn_settings_mic"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="Microphone Permission Check करें"
+            android:textColor="#6AFFA2"
+            android:background="@drawable/bg_control_key"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_topbar_slot"
+            android:padding="12dp"
+            android:text="Ranbir Studio Advanced Keyboard\nVersion: 1.0.0 (Master Spec: RS-MASTER-301226-001)\nTheme: Locked Design #1 (Futuristic Dark Green)\nWhatsApp Slot: WhatsApp Business (com.whatsapp.w4b)\nTelegram Slot: Normal Telegram (org.telegram.messenger)"
+            android:textColor="@color/kb_text_muted"
+            android:textSize="11.5sp"
+            android:lineSpacingMultiplier="1.25" />
+
+    </LinearLayout>
+</ScrollView>

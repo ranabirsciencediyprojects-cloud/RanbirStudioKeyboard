@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/kb_bg_deep"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="NUMBERS VAULT (Local Database)"
+        android:textColor="#4DFF9B"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="आपके फोन में ऑफ़लाइन सुरक्षित (SQLite)"
+        android:textColor="@color/kb_text_muted"
+        android:textSize="12sp"
+        android:layout_marginBottom="12dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_control_key"
+        android:padding="12dp"
+        android:layout_marginBottom="14dp">
+
+        <EditText
+            android:id="@+id/et_vault_label"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:hint="नाम / लेबल (उदा. ऑफिस, घर, बैंक)"
+            android:textColorHint="#7EA693"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_topbar_slot"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:singleLine="true"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/et_vault_number"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:hint="नंबर / कोड दर्ज करें"
+            android:textColorHint="#7EA693"
+            android:textColor="#FFFFFF"
+            android:inputType="phone"
+            android:background="@drawable/bg_topbar_slot"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:singleLine="true"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btn_vault_add"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="सेव करें (Save)"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:background="@drawable/bg_key_bright_green" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_vault_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="20dp"
+        android:text="अभी कोई नंबर सेव नहीं है।"
+        android:textColor="@color/kb_text_muted"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/vault_list_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+</LinearLayout>
