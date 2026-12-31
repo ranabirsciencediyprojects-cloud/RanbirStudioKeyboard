@@ -632,9 +632,25 @@ class RanbirKeyboardService : InputMethodService() {
                             val best = matches?.firstOrNull()
                             if (!best.isNullOrBlank()) {
                                 currentInputConnection?.commitText("$best ", 1)
-                                showStatus("लिखा गया: $best", 2000)
-                            } else {
+                                showStatus(if (continuousVoiceMode) "लिखा गया — बोलते रहें" else "लिखा गया: $best", if (continuousVoiceMode) 0 else 2000)
+                            } else if (!continuousVoiceMode) {
                                 showStatus("आवाज़ समझ नहीं आई", 2000)
+                            }
+                            if (continuousVoiceMode) {
+                                mainHandler.postDelayed({
+                                    try {
+                                        val nextIntent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                                            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                                            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+                                            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+                                            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+                                        }
+                                        speechRecognizer?.startListening(nextIntent)
+                                    } catch (_: Exception) {
+                                        continuousVoiceMode = false
+                                        showStatus("लगातार Voice Typing रुक गया", 2000)
+                                    }
+                                }, 300L)
                             }
                         }
                         override fun onPartialResults(partialResults: Bundle?) {}
