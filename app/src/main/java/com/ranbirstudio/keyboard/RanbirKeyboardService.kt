@@ -47,6 +47,7 @@ class RanbirKeyboardService : InputMethodService() {
     private lateinit var clipboardManager: ClipboardManager
     private var speechRecognizer: SpeechRecognizer? = null
     private var isListening = false
+    private var continuousVoiceMode = false
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var backspaceRepeatRunnable: Runnable? = null
@@ -215,7 +216,7 @@ class RanbirKeyboardService : InputMethodService() {
         }
         v.findViewById<View>(R.id.btn_ctrl_mic).setOnClickListener {
             tapFeedback(it)
-            toggleVoiceTyping()
+            toggleVoiceTyping(true)
         }
         v.findViewById<View>(R.id.btn_ctrl_update).setOnClickListener {
             tapFeedback(it)
@@ -352,7 +353,7 @@ class RanbirKeyboardService : InputMethodService() {
         }
         v.findViewById<ImageButton>(R.id.key_mic).setOnClickListener {
             tapFeedback(it)
-            toggleVoiceTyping()
+            toggleVoiceTyping(false)
         }
         v.findViewById<ImageButton>(R.id.key_hide).setOnClickListener {
             tapFeedback(it)
@@ -583,7 +584,8 @@ class RanbirKeyboardService : InputMethodService() {
         } catch (_: Exception) { }
     }
 
-    private fun toggleVoiceTyping() {
+    private fun toggleVoiceTyping(continuous: Boolean) {
+        continuousVoiceMode = continuous
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
             checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED
         ) {
@@ -655,6 +657,7 @@ class RanbirKeyboardService : InputMethodService() {
     }
 
     private fun stopVoiceListening() {
+        continuousVoiceMode = false
         try {
             speechRecognizer?.stopListening()
         } catch (_: Exception) { }
